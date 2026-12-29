@@ -660,6 +660,11 @@ sits_sampling_design <- function(cube,
 #' @param progress              Show progress bar? Default is TRUE.
 #' @param  seed                 Integer seed for the random numbers. The same
 #'                              seed gives the same result.
+#' @param  method               Method used to place the points inside each
+#'                              class: "random" (default) or "grts"
+#'                              (Generalized Random Tessellation Stratified
+#'                              with pivotal sampling; raster cubes only,
+#'                              under development).
 #' @return samples              Point sf object with required samples and label
 #'
 #' @examples
@@ -713,8 +718,15 @@ sits_stratified_sampling <- function(cube,
                                      memsize = 2L,
                                      shp_file = NULL,
                                      progress = TRUE,
-                                     seed = NULL) {
+                                     seed = NULL,
+                                     method = "random") {
     .check_set_caller("sits_stratified_sampling")
+    # check the method used to place the points
+    .check_chr_within(method, within = c("random", "grts"))
+    .check_that(
+        method == "random" || inherits(cube, "class_cube"),
+        msg = .conf("messages", "sits_stratified_sampling_grts_cube")
+    )
     # check the cube is valid
     .check_raster_cube_files(cube)
     .check_int_parameter(memsize, min = 1L)
@@ -788,11 +800,19 @@ sits_stratified_sampling <- function(cube,
     rng_exit <- .rng_enter(seed)
     on.exit(rng_exit(), add = TRUE)
     # call function to allocate sample per strata
-    samples <- .samples_alloc_strata(
-        cube = cube,
-        samples_per_class = samples_per_class,
-        block = block,
-        progress = progress
+    samples <- switch(method,
+        random = .samples_alloc_strata(
+            cube = cube,
+            samples_per_class = samples_per_class,
+            block = block,
+            progress = progress
+        ),
+        grts = .samples_grts(
+            cube = cube,
+            samples_per_class = samples_per_class,
+            block = block,
+            progress = progress
+        )
     )
     # save results
     if (.has(shp_file)) {

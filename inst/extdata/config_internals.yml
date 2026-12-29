@@ -424,3 +424,15 @@ ml_model_names: ["samples", "train_samples", "ml_stats", "stats",
 # names that mark an environment R6 or torch creates for a module; the
 # compaction cuts the parents of these environments and keeps their content
 ml_module_env_names: ["self", "private", "super", ".__active__", "inherit"]
+
+# GRTS (generalized random tessellation stratified) sampling
+# common equal-area CRS where the quadtree of all tiles is built
+grts_common_crs: "EPSG:6933"
+# maximum depth of the quadtree (2 bits per level; 26 levels fit a double)
+grts_max_depth: 26
+# terminal cells are this number of levels above the deepest level
+grts_terminal_offset: 2
+# points per edge used to densify tile bboxes before reprojecting them
+grts_edge_points: 21
+# relative margin added to the global bbox (fraction of its side)
+grts_bbox_margin: 0.001

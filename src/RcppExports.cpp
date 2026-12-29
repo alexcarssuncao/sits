@@ -204,6 +204,36 @@ BEGIN_RCPP
     return rcpp_result_gen;
 END_RCPP
 }
+// C_grts_child_order
+Rcpp::IntegerVector C_grts_child_order(double seed, int level, double prefix);
+RcppExport SEXP _sits_C_grts_child_order(SEXP seedSEXP, SEXP levelSEXP, SEXP prefixSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< double >::type seed(seedSEXP);
+    Rcpp::traits::input_parameter< int >::type level(levelSEXP);
+    Rcpp::traits::input_parameter< double >::type prefix(prefixSEXP);
+    rcpp_result_gen = Rcpp::wrap(C_grts_child_order(seed, level, prefix));
+    return rcpp_result_gen;
+END_RCPP
+}
+// C_grts_address
+Rcpp::NumericVector C_grts_address(const Rcpp::NumericVector& x, const Rcpp::NumericVector& y, double xmin, double ymin, double side, int depth, double seed);
+RcppExport SEXP _sits_C_grts_address(SEXP xSEXP, SEXP ySEXP, SEXP xminSEXP, SEXP yminSEXP, SEXP sideSEXP, SEXP depthSEXP, SEXP seedSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< const Rcpp::NumericVector& >::type x(xSEXP);
+    Rcpp::traits::input_parameter< const Rcpp::NumericVector& >::type y(ySEXP);
+    Rcpp::traits::input_parameter< double >::type xmin(xminSEXP);
+    Rcpp::traits::input_parameter< double >::type ymin(yminSEXP);
+    Rcpp::traits::input_parameter< double >::type side(sideSEXP);
+    Rcpp::traits::input_parameter< int >::type depth(depthSEXP);
+    Rcpp::traits::input_parameter< double >::type seed(seedSEXP);
+    rcpp_result_gen = Rcpp::wrap(C_grts_address(x, y, xmin, ymin, side, depth, seed));
+    return rcpp_result_gen;
+END_RCPP
+}
 // C_interp_mean_window_vec
 NumericVector C_interp_mean_window_vec(NumericVector data, int k, String weighting);
 RcppExport SEXP _sits_C_interp_mean_window_vec(SEXP dataSEXP, SEXP kSEXP, SEXP weightingSEXP) {
@@ -932,6 +962,8 @@ static const R_CallMethodDef CallEntries[] = {
     {"_sits_C_glcm_variance", (DL_FUNC) &_sits_C_glcm_variance, 6},
     {"_sits_C_glcm_std", (DL_FUNC) &_sits_C_glcm_std, 6},
     {"_sits_C_glcm_correlation", (DL_FUNC) &_sits_C_glcm_correlation, 6},
+    {"_sits_C_grts_child_order", (DL_FUNC) &_sits_C_grts_child_order, 3},
+    {"_sits_C_grts_address", (DL_FUNC) &_sits_C_grts_address, 7},
     {"_sits_C_interp_mean_window_vec", (DL_FUNC) &_sits_C_interp_mean_window_vec, 3},
     {"_sits_C_interp_mean_window_mat", (DL_FUNC) &_sits_C_interp_mean_window_mat, 3},
     {"_sits_linear_interp", (DL_FUNC) &_sits_linear_interp, 1},

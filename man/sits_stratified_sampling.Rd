@@ -14,7 +14,8 @@ sits_stratified_sampling(
   memsize = 2L,
   shp_file = NULL,
   progress = TRUE,
-  seed = NULL
+  seed = NULL,
+  method = "random"
 )
 }
 \arguments{
@@ -46,6 +47,12 @@ sample the images in parallel.}
 
 \item{seed}{Integer seed for the random numbers. The same
 seed gives the same result.}
+
+\item{method}{Method used to place the points inside each
+class: "random" (default) or "grts"
+(Generalized Random Tessellation Stratified
+with pivotal sampling; raster cubes only,
+under development).}
 }
 \value{
 samples              Point sf object with required samples and label

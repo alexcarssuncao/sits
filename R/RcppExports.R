@@ -53,6 +53,14 @@ C_glcm_correlation <- function(x, angles, nrows, ncols, n_grey, window_size) {
     .Call(`_sits_C_glcm_correlation`, x, angles, nrows, ncols, n_grey, window_size)
 }
 
+C_grts_child_order <- function(seed, level, prefix) {
+    .Call(`_sits_C_grts_child_order`, seed, level, prefix)
+}
+
+C_grts_address <- function(x, y, xmin, ymin, side, depth, seed) {
+    .Call(`_sits_C_grts_address`, x, y, xmin, ymin, side, depth, seed)
+}
+
 C_interp_mean_window_vec <- function(data, k, weighting) {
     .Call(`_sits_C_interp_mean_window_vec`, data, k, weighting)
 }
